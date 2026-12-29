@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14060f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="JUKEBOX">
+<meta name="description" content="Pick a record, drop the needle. Vintage 78 rpm jukebox — jazz, blues, dance bands, country, classical and tango, 1902–1925.">
+<title>JUKEBOX — Pick a Record, Drop the Needle</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23111'/%3E%3Ccircle cx='50' cy='50' r='20' fill='%23ff2e88'/%3E%3Ccircle cx='50' cy='50' r='5' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--pink:#ff2e88;--cyan:#22d3ee;--amber:#ffb020;--bg:#14060f;--card:#22101d;--ink:#fff7ed;--mut:#c9a7b8}
+html{scroll-behavior:smooth}
+body{margin:0;overflow-x:hidden;font-family:Georgia,'Times New Roman',serif;background:radial-gradient(1200px 600px at 50% -10%,#4a1030 0%,var(--bg) 55%) fixed,var(--bg);color:var(--ink);min-height:100vh}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1080px;margin:0 auto;padding:14px 14px 90px}
+/* neon arch header */
+header{text-align:center;padding:18px 6px 4px}
+.arch{margin:0 auto;max-width:640px;border:3px solid var(--pink);border-bottom:none;border-radius:320px 320px 0 0;padding:26px 10px 0;box-shadow:0 0 18px #ff2e8888,inset 0 0 18px #ff2e8855;position:relative}
+.arch:before{content:"";position:absolute;inset:9px 9px 0;border:2px solid var(--cyan);border-bottom:none;border-radius:300px 300px 0 0;box-shadow:0 0 14px #22d3ee88}
+h1{margin:0;font-size:clamp(44px,11vw,84px);letter-spacing:.14em;font-weight:900;color:#fff;text-shadow:0 0 6px #fff,0 0 18px var(--pink),0 0 42px var(--pink),0 0 70px #ff2e88aa;animation:flicker 7s infinite}
+@keyframes flicker{0%,100%{opacity:1}92%{opacity:1}93%{opacity:.55}94%{opacity:1}96%{opacity:.75}97%{opacity:1}}
+.tag{margin:2px 0 0;color:var(--amber);letter-spacing:.28em;text-transform:uppercase;font-size:clamp(10px,2.6vw,13px);text-shadow:0 0 12px #ffb02099}
+.sub{color:var(--mut);font-style:italic;margin:12px auto 0;max-width:560px;font-size:15px;line-height:1.45}
+/* player */
+.player{position:sticky;top:0;z-index:20;margin:20px auto 0;max-width:760px;background:linear-gradient(180deg,#2b1222,#1c0a16);border:1px solid #ffffff22;border-radius:22px;padding:16px;box-shadow:0 18px 50px #000a,0 0 0 1px #000,inset 0 1px 0 #ffffff2a}
+.stage{position:relative;width:min(72vw,340px);aspect-ratio:1;margin:2px auto 6px}
+#viz{position:absolute;inset:-13%;width:126%;height:126%;pointer-events:none}
+.platter{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#3a3a42 0 62%,#17171c 63% 100%);box-shadow:0 14px 34px #000c,inset 0 0 0 6px #26262e}
+.vinyl{position:absolute;inset:3.5%;border-radius:50%;background:repeating-radial-gradient(circle,#0a0a0c 0 2px,#1b1b20 2px 4px);box-shadow:inset 0 0 40px #000,0 4px 18px #000a;will-change:transform}
+.vinyl:after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 210deg,transparent 0 40deg,#ffffff14 55deg,transparent 75deg 200deg,#ffffff10 220deg,transparent 245deg)}
+.label{position:absolute;inset:31%;border-radius:50%;background:var(--pink);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8%;color:#1a0a12;box-shadow:inset 0 0 0 2px #0003}
+.label b{font-size:clamp(10px,2.8vw,14px);line-height:1.15;text-transform:uppercase;letter-spacing:.04em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.label span{font-size:clamp(8px,2.2vw,11px);font-style:italic;margin-top:3px;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.label i{width:12px;height:12px;border-radius:50%;background:#f5ead9;box-shadow:inset 0 0 0 2px #0006;margin-top:5px;flex:none}
+.arm{position:absolute;inset:-6% -6% auto auto;width:62%;aspect-ratio:1;transform-origin:82% 16%;transform:rotate(-34deg);transition:transform 1.15s cubic-bezier(.6,.05,.3,1);pointer-events:none;filter:drop-shadow(0 6px 8px #000a);z-index:3}
+.now{text-align:center;min-height:64px}
+.now .state{color:var(--cyan);letter-spacing:.3em;text-transform:uppercase;font-size:11px;text-shadow:0 0 10px #22d3ee88}
+.now h2{margin:4px 0 2px;font-size:clamp(21px,5.4vw,30px);line-height:1.15}
+.now p{margin:0;color:var(--mut);font-style:italic}
+.progress{display:flex;align-items:center;gap:10px;margin:12px 2px 2px;font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
+input[type=range]{flex:1;accent-color:var(--pink);height:28px;min-width:0}
+.controls{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:6px;flex-wrap:wrap}
+.cbtn{width:52px;height:52px;border-radius:50%;border:1px solid #ffffff33;background:#ffffff12;color:var(--ink);font-size:19px;display:grid;place-items:center}
+.cbtn:active{transform:scale(.94)}
+.cbtn.on{color:var(--amber);border-color:var(--amber);box-shadow:0 0 12px #ffb02066}
+#playBtn{width:74px;height:74px;font-size:30px;background:radial-gradient(circle at 35% 30%,#ff6aa9,var(--pink) 60%,#c40e5f);border:none;box-shadow:0 0 24px #ff2e8899,0 8px 20px #000a;color:#fff}
+.vol{display:flex;align-items:center;gap:6px;color:var(--mut);font-size:15px}
+.vol input{width:84px;flex:none}
+/* shelf */
+.tools{margin:26px auto 0;max-width:920px}
+.search{width:100%;padding:13px 16px;border-radius:999px;border:1px solid #ffffff2a;background:#ffffff0d;color:var(--ink);font:inherit;font-size:16px;outline:none}
+.search:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #22d3ee33}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:14px 0 4px}
+.chip{border:1px solid #ffffff2e;background:#ffffff0d;color:var(--ink);border-radius:999px;padding:8px 15px;font-size:14px}
+.chip.on{background:var(--pink);border-color:var(--pink);color:#fff;box-shadow:0 0 14px #ff2e8877}
+.count{text-align:center;color:var(--mut);font-style:italic;margin:10px 0 0;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:14px;margin:16px auto 0;max-width:920px}
+.card{position:relative;text-align:left;border:1px solid #ffffff1f;background:linear-gradient(180deg,#2a1421,#1d0c17);color:var(--ink);border-radius:16px;padding:14px 14px 12px;overflow:hidden;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-3px);border-color:#ffffff44}
+.card.playing{border-color:var(--pink);box-shadow:0 0 0 1px var(--pink),0 0 20px #ff2e8866}
+.disc{width:74px;height:74px;border-radius:50%;margin:0 auto 10px;background:repeating-radial-gradient(circle,#0a0a0c 0 2px,#1e1e24 2px 4px);display:grid;place-items:center;box-shadow:0 6px 16px #000a}
+.disc i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:10px;font-weight:700;color:#1a0a12}
+.card.playing .disc{animation:spin 2.4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.card h3{margin:0;font-size:16px;line-height:1.25;text-align:center}
+.card p{margin:4px 0 0;color:var(--mut);font-style:italic;font-size:13px;text-align:center;line-height:1.3}
+.meta{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.fav{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;border:none;background:#00000055;color:#ffffff88;font-size:16px}
+.fav.on{color:#ff5470}
+.empty{text-align:center;color:var(--mut);font-style:italic;padding:36px 10px}
+footer{text-align:center;color:var(--mut);font-size:13px;line-height:1.6;margin:34px auto 0;max-width:640px}
+footer b{color:var(--amber)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,80px);background:#2b1222;border:1px solid var(--pink);color:var(--ink);padding:11px 18px;border-radius:999px;box-shadow:0 10px 30px #000c;transition:transform .3s;z-index:50;max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+@media(max-width:560px){.player{padding:12px 10px}.controls{gap:8px}.cbtn{width:46px;height:46px;font-size:16px}#playBtn{width:64px;height:64px;font-size:26px}.grid{grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:10px}.vol{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="arch"><h1>JUKEBOX</h1><p class="tag">Pick a record · Drop the needle</p></div>
+  <p class="sub">Real vintage 78s from the dawn of recorded music — hot jazz, blues queens, dance bands, hillbilly country, opera and tango. Tap a record and listen.</p>
+</header>
+
+<section class="player" aria-label="Record player">
+  <div class="stage">
+    <canvas id="viz" width="520" height="520"></canvas>
+    <div class="platter"></div>
+    <div class="vinyl" id="vinyl"><div class="label" id="label"><b>Pick a record</b><span>tap one below</span><i></i></div></div>
+    <svg class="arm" id="arm" viewBox="0 0 200 200" aria-hidden="true">
+      <line x1="164" y1="32" x2="70" y2="122" stroke="#c9a35f" stroke-width="7" stroke-linecap="round"/>
+      <line x1="164" y1="32" x2="70" y2="122" stroke="#f3d9ae" stroke-width="2.5" stroke-linecap="round"/>
+      <g transform="rotate(38 70 122)"><rect x="52" y="112" width="38" height="19" rx="5" fill="#a87f3d"/><rect x="52" y="112" width="38" height="7" rx="3" fill="#e8c98f"/></g>
+      <circle cx="70" cy="130" r="3.5" fill="#eee"/>
+      <circle cx="164" cy="32" r="21" fill="#b08d57"/><circle cx="164" cy="32" r="21" fill="none" stroke="#00000055" stroke-width="3"/>
+      <circle cx="157" cy="25" r="7" fill="#f8e7c9" opacity=".8"/><circle cx="164" cy="32" r="5" fill="#6e5326"/>
+    </svg>
+  </div>
+  <div class="now">
+    <div class="state" id="state">The jukebox is warmed up</div>
+    <h2 id="nowTitle">Pick a record below</h2>
+    <p id="nowArtist">41 sides · 1902–1925 · all public domain</p>
+  </div>
+  <div class="progress"><span id="tCur">0:00</span><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Seek"><span id="tDur">0:00</span></div>
+  <div class="controls">
+    <button class="cbtn" id="shuffleBtn" title="Shuffle" aria-label="Shuffle">⇄</button>
+    <button class="cbtn" id="prevBtn" title="Previous" aria-label="Previous record">⏮</button>
+    <button class="cbtn" id="playBtn" title="Play / pause" aria-label="Play or pause">▶</button>
+    <button class="cbtn" id="nextBtn" title="Next" aria-label="Next record">⏭</button>
+    <button class="cbtn" id="favBtn" title="Favorite" aria-label="Favorite this record">♡</button>
+    <label class="vol">🔊<input id="vol" type="range" min="0" max="100" value="90" aria-label="Volume"></label>
+  </div>
+</section>
+
+<section class="tools">
+  <input class="search" id="search" type="search" placeholder="Search title or artist… try “Bessie” or “tango”" aria-label="Search records">
+  <div class="chips" id="chips"></div>
+  <p class="count" id="count"></p>
+</section>
+<main class="grid" id="grid"></main>
+<p class="empty" id="empty" hidden>No records match that. Try another name, or clear the search.</p>
+
+<footer>
+  <p><b>How it works:</b> tap any record — the needle drops with a little crackle, just like a real 78. Records play through and roll to the next side automatically. Tap ♡ to keep favorites.</p>
+  <p>Every recording here was made between 1902 and 1925 and is in the public domain. No account, no ads — just music. Add this page to your home screen for a pocket jukebox.</p>
+</footer>
+</div>
+<div class="toast" id="toast"></div>
+<audio id="audio" crossorigin="anonymous" preload="none"></audio>
+
+<script>
+const TRACKS=[{"title": "Crazy Blues", "artist": "Mamie Smith & Her Jazz Hounds", "year": 1920, "genre": "Jazz", "url": "https://archive.org/download/MamieSmithHerJazzHounds/MamieSmithHerJazzHounds-CrazyBlues.mp3"}, {"title": "Livery Stable Blues", "artist": "Original Dixieland Jass Band", "year": 1917, "genre": "Jazz", "url": "https://archive.org/download/OriginalDixielandJassBand/OriginalDixielandJassBand-LiveryStableBlues.mp3"}, {"title": "Tiger Rag", "artist": "Original Dixieland Jazz Band", "year": 1918, "genre": "Jazz", "url": "https://archive.org/download/original-dixieland-jazz-band-tiger-rag-victor-18472-b/Original%20Dixieland%20Jazz%20Band%20-%20Tiger%20Rag%20-%20Victor%2018472-B.mp3"}, {"title": "New Orleans Stomp", "artist": "King Oliver's Jazz Band (with Louis Armstrong)", "year": 1923, "genre": "Jazz", "url": "https://archive.org/download/king-olivers-jazz-band-new-orleans-stomp-shimmy-one-step-columbia-13003-d-81304-/King%20Oliver%27s%20Jazz%20Band%20-%20New%20Orleans%20Stomp%2C%20Shimmy%20One%20Step%20-%20Columbia%2013003D%2C%2081304%2C%20Matrix%2081304%202-1%20-%20October%2016%2C%201923.mp3"}, {"title": "Sugar Foot Stomp", "artist": "Fletcher Henderson Orchestra", "year": 1925, "genre": "Jazz", "url": "https://archive.org/download/1925-USA-Archives-1925-05-29-Fletcher-Henderson-Orch-Sugar-Foot-Stomp/1925%20%28USA%29%20Archives%201925%2005%2029%20Fletcher%20Henderson%20Orch%20-%20Sugar%20Foot%20Stomp.mp3"}, {"title": "Cake Walking Babies from Home", "artist": "Clarence Williams' Blue Five (with Louis Armstrong)", "year": 1925, "genre": "Jazz", "url": "https://archive.org/download/ClarenceWilliamsBlueFive/ClarenceWilliamsBlueFive-CakeWalkingBabiesfromHome.mp3"}, {"title": "The Charleston", "artist": "Golden Gate Orchestra", "year": 1925, "genre": "Dance", "url": "https://archive.org/download/charleston1925/charleston1925.mp3"}, {"title": "Davenport Blues", "artist": "Bix Beiderbecke & His Rhythm Jugglers", "year": 1925, "genre": "Jazz", "url": "https://archive.org/download/1925-USA-Archives-1925-01-26-Bix-Beiderbecke-Rhythm-Jugglers-Davenport-Blues/1925%20%28USA%29%20Archives%201925%2001%2026%20Bix%20Beiderbecke%20Rhythm%20Jugglers%20-%20Davenport%20Blues.mp3"}, {"title": "Lazy Daddy", "artist": "Bix Beiderbecke & The Wolverines", "year": 1924, "genre": "Jazz", "url": "https://archive.org/download/78_lazy-daddy_bix-beiderbecke-and-the-wolverines-la-rocca-shields-ragas-bix-beiderbeck_gbia0030788b/Lazy%20Daddy%20-%20Bix%20Beiderbecke%20and%20the%20Wolverines.mp3"}, {"title": "Yellow Dog Blues", "artist": "Bessie Smith with Henderson's Hot Six", "year": 1925, "genre": "Blues", "url": "https://archive.org/download/78_yellow-dog-blues_bessie-smith-hendersons-hot-six_gbia0464774a/Yellow%20Dog%20Blues%20-%20BESSIE%20SMITH%20-%20Henderson%27s%20Hot%20Six.mp3"}, {"title": "Careless Love Blues", "artist": "Bessie Smith", "year": 1925, "genre": "Blues", "url": "https://archive.org/download/bessie-smith-careless-love-blues/Bessie%20Smith%20-%20Careless%20love%20blues.mp3"}, {"title": "Lucky Rock Blues", "artist": "Ma Rainey", "year": 1924, "genre": "Blues", "url": "https://archive.org/download/78_lucky-rock-blues_ma-rainey-l-austin-ladnier_gbia0420866b/LUCKY%20ROCK%20BLUES%20-%20MA%20RAINEY%20-%20L.%20Austin.mp3"}, {"title": "Counting Blues", "artist": "Ma Rainey with Louis Armstrong", "year": 1925, "genre": "Blues", "url": "https://archive.org/download/78_counting-blues-gertrude-ma-rainey-with-her-georgia-band-louis-armstrong-bust/22900%20Counting%20Blues.mp3"}, {"title": "Jazzin' Babies Blues", "artist": "Ethel Waters", "year": 1922, "genre": "Blues", "url": "https://archive.org/download/78_jazzin-babies-blues_ethel-waters-and-joe-smiths-jazz-masters-richard-jones_gbia0363130a/JAZZIN%27%20BABIES%20BLUES%20-%20ETHEL%20WATERS%20And%20Joe%20Smith%27s%20Jazz%20Masters.mp3"}, {"title": "Kind Lovin' Blues", "artist": "Ethel Waters", "year": 1922, "genre": "Blues", "url": "https://archive.org/download/78_kind-lovin-blues_ethel-waters-and-joe-smiths-jazz-masters-waters-mitchell-henders_gbia0363130b/KIND%20LOVIN%27%20BLUES%20-%20ETHEL%20WATERS%20And%20Joe%20Smith%27s%20Jazz%20Masters.mp3"}, {"title": "Whispering", "artist": "Paul Whiteman & His Ambassador Orchestra", "year": 1920, "genre": "Dance", "url": "https://archive.org/download/victor-18690-a-whispering/Victor%2018690A%20-%20Whispering%20-%203.0%20CT%20630N-16%20EQ.mp3"}, {"title": "Tea for Two", "artist": "University Sextette", "year": 1924, "genre": "Dance", "url": "https://archive.org/download/78_tea-for-two_university-sextette-caesar-youmans_gbia0065267b/Tea%20for%20Two%20-%20University%20Sextette%20-%20Caesar.mp3"}, {"title": "Five Foot Two, Eyes of Blue", "artist": "Arthur Fields & Eddie Peabody", "year": 1925, "genre": "Dance", "url": "https://archive.org/download/78_five-foot-two-eyes-of-blue_arthur-fields-eddie-peabody-lewis-young-henderson_gbia0498671b/FIVE%20FOOT%20TWO%2C%20EYES%20OF%20BLUE%20-%20ARTHUR%20FIELDS.mp3"}, {"title": "Yes Sir! That's My Baby", "artist": "Vintage Dance Band", "year": 1925, "genre": "Dance", "url": "https://archive.org/download/YesSirThatsMyBaby/YesSirThatsMyBaby_vbr.mp3"}, {"title": "It Had to Be You", "artist": "Isham Jones Orchestra", "year": 1924, "genre": "Dance", "url": "https://archive.org/download/1924-USA-Archives-1924-04-24-Isham-Jones-Orch-It-Had-to-Be-You-/1924%20%28USA%29%20Archives%201924%2004%2024%20Isham%20Jones%20Orch%20-%20It%20Had%20to%20Be%20You%20.mp3"}, {"title": "I'll See You in My Dreams", "artist": "Ace Brigode & His 14 Virginians", "year": 1925, "genre": "Dance", "url": "https://archive.org/download/78_ill-see-you-in-my-dreams_ace-brigode-and-his-14-virginians-gus-kahn-isham-jones_gbia0083034a/I%27ll%20See%20You%20In%20My%20Dreams%20-%20Ace%20Brigode%20and%20His%2014%20Virginians.mp3"}, {"title": "Dardanella", "artist": "Selvin's Novelty Orchestra", "year": 1919, "genre": "Dance", "url": "https://archive.org/download/SelvinsNoveltyOrch/SelvinsNoveltyOrch-Dardanella.mp3"}, {"title": "Avalon", "artist": "Isham Jones Rainbo Orchestra", "year": 1920, "genre": "Dance", "url": "https://archive.org/download/brunswick-5027-a-avalon/Brunswick%205027A%20-%20Avalon%20-%203.0%20CT%20800N-16%20EQ.mp3"}, {"title": "Margie", "artist": "University Five", "year": 1920, "genre": "Dance", "url": "https://archive.org/download/78_margie_university-five-conrad-robinson_gbia0030865a/Margie%20-%20University%20Five%20-%20Conrad%20-%20Robinson.mp3"}, {"title": "Ja-Da", "artist": "Arthur Fields & Billy Murray", "year": 1919, "genre": "Dance", "url": "https://archive.org/download/ArthurFieldswithBillyMurray/ArthurFieldswithBillyMurray-Ja-DaJaDaJaDaJingJingJing.mp3"}, {"title": "The Prisoner's Song", "artist": "Vernon Dalhart", "year": 1924, "genre": "Country", "url": "https://archive.org/download/edison-51459_01_9789/cusb_ed_51459_01_9789_0a.mp3"}, {"title": "Wreck of the Old 97", "artist": "Vernon Dalhart", "year": 1924, "genre": "Country", "url": "https://archive.org/download/wreck-of-the-old-97_202102/Wreck%20Of%20The%20Old%2097.mp3"}, {"title": "Old Dan Tucker", "artist": "Uncle Dave Macon", "year": 1925, "genre": "Country", "url": "https://archive.org/download/UncleDaveMacon/UncleDaveMacon-OldDamTucker.mp3"}, {"title": "Keep My Skillet Good and Greasy", "artist": "Uncle Dave Macon", "year": 1924, "genre": "Country", "url": "https://archive.org/download/78_keep-my-skillet-good-and-greasy_uncle-dave-macon-macon_gbia0237943a/Keep%20My%20Skillet%20Good%20and%20Greasy%20-%20Uncle%20Dave%20Macon.mp3"}, {"title": "Over There", "artist": "Enrico Caruso", "year": 1918, "genre": "Classical", "url": "https://archive.org/download/overthere1918/overthere1918.mp3"}, {"title": "Vesti la Giubba (Pagliacci)", "artist": "Enrico Caruso", "year": 1904, "genre": "Classical", "url": "https://archive.org/download/CarusoLeoncavallo/CarusoLeoncavallo-VestiLaGiubba.mp3"}, {"title": "Prelude in C-Sharp Minor", "artist": "Sergei Rachmaninoff, piano", "year": 1921, "genre": "Classical", "url": "https://archive.org/download/78_prelude-in-c-sharp-minor_sergei-rachmaninoff_gbia0284165a/Prelude%20in%20C%20Sharp%20Minor%20-%20Sergei%20Rachmaninoff.mp3"}, {"title": "Minute Waltz (Chopin)", "artist": "Sergei Rachmaninoff, piano", "year": 1921, "genre": "Classical", "url": "https://archive.org/download/78_valse-in-d-flat-major_sergei-rachmaninoff-chopin_gbia0012582a/Valse%20in%20D%20Flat%20Major%20-%20Sergei%20Rachmaninoff-restored.mp3"}, {"title": "Songs My Mother Taught Me", "artist": "Fritz Kreisler, violin", "year": 1916, "genre": "Classical", "url": "https://archive.org/download/78_songs-my-mother-taught-me_fritz-kreisler-dvorak-kreisler-carl-lamson_gbia0016601a/Songs%20My%20Mother%20Taught%20Me%20-%20Fritz%20Kreisler.mp3"}, {"title": "Poor Butterfly", "artist": "Fritz Kreisler, violin", "year": 1917, "genre": "Classical", "url": "https://archive.org/download/FritzKreisler/FritzKreisler-PoorButterfly.mp3"}, {"title": "La Percanta Est\u00e1 Triste", "artist": "Carlos Gardel", "year": 1921, "genre": "Latin", "url": "https://archive.org/download/78_la-percanta-esta-triste_carlos-gardel-v-greco_gbia0041338b/La%20Percanta%20Esta%20Triste%20-%20Carlos%20Gardel%20-%20V.%20Greco.mp3"}, {"title": "Farolito Viejo", "artist": "Carlos Gardel", "year": 1917, "genre": "Latin", "url": "https://archive.org/download/78_farolito-viejo_carlos-gardel-barbieri-aguilar-riverol-j-e-ri-teisseire_gbia0418737b/FAROLITO%20VIEJO%20-%20CARLOS%20GARDEL%20-%20Barbieri.mp3"}, {"title": "Stars and Stripes Forever", "artist": "John Philip Sousa & His Band", "year": 1919, "genre": "Americana", "url": "https://archive.org/download/78_stars-and-stripes-forever_john-philip-sousa_gbia0086020b/Stars%20and%20Stripes%20Forever%20-%20John%20Philip%20Sousa.mp3"}, {"title": "Take Me Out to the Ball Game", "artist": "Harvey Hindermeyer", "year": 1908, "genre": "Americana", "url": "https://archive.org/download/78_take-me-out-to-the-ball-game_harvey-hindermeyer_gbia0111514b/TAKE%20ME%20OUT%20TO%20THE%20BALL%20GAME%20-%20Harvey%20Hindermeyer.mp3"}, {"title": "Alexander's Ragtime Band", "artist": "Billy Murray", "year": 1911, "genre": "Americana", "url": "https://archive.org/download/EDIS-SRP-0194-15/EDIS-SRP-0194-15.mp3"}, {"title": "Moonlight Bay", "artist": "Premier Quartet", "year": 1915, "genre": "Americana", "url": "https://archive.org/download/EDIS-SRP-0164-01/EDIS-SRP-0164-01.mp3"}];
+const COLORS={Jazz:'#ff2e88',Blues:'#7c5cff',Dance:'#22d3ee',Country:'#ffb020',Classical:'#e8dcc3',Latin:'#ff6b35',Americana:'#3ddc84'};
+const $=id=>document.getElementById(id);
+const audio=$('audio'),vinyl=$('vinyl'),arm=$('arm'),label=$('label');
+let cur=-1,errStreak=0,filter='All',query='',shuffle=false,dropTimer=null,seeking=false;
+let favs=new Set(JSON.parse(localStorage.getItem('jukebox-favs')||'[]'));
+const fmt=s=>{if(!isFinite(s)||s<0)s=0;s=Math.round(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+let toastT;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2600)}
+
+/* ---- crackle (WebAudio) ---- */
+let actx,analyser,srcNode;
+function ensureCtx(){
+  if(actx){if(actx.state==='suspended')actx.resume();return}
+  try{
+    actx=new (window.AudioContext||window.webkitAudioContext)();
+    srcNode=actx.createMediaElementSource(audio);
+    analyser=actx.createAnalyser();analyser.fftSize=256;analyser.smoothingTimeConstant=.78;
+    srcNode.connect(analyser);analyser.connect(actx.destination);
+  }catch(e){actx=null}
+}
+function crackle(dur=1.1){
+  if(!actx)return;
+  const n=actx.sampleRate*dur,buf=actx.createBuffer(1,n,actx.sampleRate),d=buf.getChannelData(0);
+  for(let i=0;i<n;i++){d[i]=(Math.random()*2-1)*0.012*(1-i/n);if(Math.random()<0.0006)d[i]+=(Math.random()*2-1)*0.5}
+  const s=actx.createBufferSource();s.buffer=buf;
+  const f=actx.createBiquadFilter();f.type='lowpass';f.frequency.value=3800;
+  const g=actx.createGain();g.gain.value=.9;
+  s.connect(f);f.connect(g);g.connect(actx.destination);s.start();
+  /* needle thump */
+  const o=actx.createOscillator(),og=actx.createGain();o.frequency.setValueAtTime(90,actx.currentTime);
+  o.frequency.exponentialRampToValueAtTime(45,actx.currentTime+.18);
+  og.gain.setValueAtTime(.25,actx.currentTime);og.gain.exponentialRampToValueAtTime(.001,actx.currentTime+.22);
+  o.connect(og);og.connect(actx.destination);o.start();o.stop(actx.currentTime+.25);
+}
+
+/* ---- shelf ---- */
+const genres=['All','Jazz','Blues','Dance','Country','Classical','Latin','Americana','♥ Favorites'];
+$('chips').innerHTML=genres.map(g=>`<button class="chip${g==='All'?' on':''}" data-g="${g}">${g}</button>`).join('');
+$('chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;filter=b.dataset.g;
+  document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===b));render()};
+$('search').oninput=e=>{query=e.target.value.trim().toLowerCase();render()};
+function visible(){return TRACKS.map((t,i)=>[t,i]).filter(([t,i])=>{
+  if(filter==='♥ Favorites'&&!favs.has(i))return false;
+  if(filter!=='All'&&filter!=='♥ Favorites'&&t.genre!==filter)return false;
+  if(query&&!(t.title+' '+t.artist+' '+t.genre).toLowerCase().includes(query))return false;
+  return true})}
+function render(){
+  const v=visible();
+  $('count').textContent=v.length===TRACKS.length?TRACKS.length+' records on the shelf':v.length+' of '+TRACKS.length+' records';
+  $('empty').hidden=v.length>0;
+  $('grid').innerHTML=v.map(([t,i])=>`
+   <button class="card${i===cur?' playing':''}" data-i="${i}" aria-label="Play ${t.title} by ${t.artist}">
+     <span class="fav${favs.has(i)?' on':''}" data-fav="${i}" title="Favorite">${favs.has(i)?'♥':'♡'}</span>
+     <span class="disc"><i style="background:${COLORS[t.genre]}">${t.year}</i></span>
+     <h3>${t.title}</h3><p>${t.artist}</p>
+     <span class="meta"><span>${t.genre}</span><span>${t.year} · 78</span></span>
+   </button>`).join('');
+}
+$('grid').onclick=e=>{
+  const f=e.target.closest('[data-fav]');
+  if(f){e.stopPropagation();const i=+f.dataset.fav;
+    favs.has(i)?favs.delete(i):favs.add(i);
+    localStorage.setItem('jukebox-favs',JSON.stringify([...favs]));
+    syncFav();render();return}
+  const c=e.target.closest('.card');if(c)play(+c.dataset.i,true);
+};
+
+/* ---- playback ---- */
+function setNow(t,state){
+  $('nowTitle').textContent=t?t.title:'Pick a record below';
+  $('nowArtist').textContent=t?`${t.artist} · ${t.year} · ${t.genre}`:'41 sides · 1902–1925 · all public domain';
+  if(state)$('state').textContent=state;
+  label.style.background=t?COLORS[t.genre]:'#ff2e88';
+  label.innerHTML=t?`<b>${t.title}</b><span>${t.artist.split(' with ')[0].split(' & ')[0]}</span><i></i>`:'<b>Pick a record</b><span>tap one below</span><i></i>';
+  document.title=t?`♪ ${t.title} — ${t.artist} · JUKEBOX`:'JUKEBOX — Pick a Record, Drop the Needle';
+}
+function syncFav(){$('favBtn').textContent=cur>=0&&favs.has(cur)?'♥':'♡';
+  $('favBtn').classList.toggle('on',cur>=0&&favs.has(cur))}
+function play(i,drop){
+  ensureCtx();clearTimeout(dropTimer);
+  cur=i;const t=TRACKS[i];
+  audio.pause();audio.src=t.url;audio.load();
+  setNow(t,drop?'Dropping the needle…':'Now playing');syncFav();render();
+  arm.style.transform='rotate(-34deg)';
+  document.querySelector('.player').scrollIntoView({behavior:'smooth',block:'start'});
+  const start=()=>{
+    arm.style.transform='rotate(0deg)';
+    crackle(1.2);
+    dropTimer=setTimeout(()=>{
+      audio.play().then(()=>{errStreak=0;$('state').textContent='Now playing';$('playBtn').textContent='⏸'})
+      .catch(()=>{toast('Tap ▶ to start this record');$('state').textContent='Ready — tap play'});
+    },drop?950:150);
+  };
+  if(drop){dropTimer=setTimeout(start,420)}else start();
+}
+function step(dir){
+  if(cur<0){play(Math.floor(Math.random()*TRACKS.length),true);return}
+  if(shuffle&&dir>0){let n;do{n=Math.floor(Math.random()*TRACKS.length)}while(n===cur);play(n,true);return}
+  play((cur+dir+TRACKS.length)%TRACKS.length,true);
+}
+$('playBtn').onclick=()=>{
+  ensureCtx();
+  if(cur<0){play(Math.floor(Math.random()*TRACKS.length),true);return}
+  if(audio.paused){arm.style.transform='rotate(0deg)';crackle(.7);
+    audio.play().then(()=>{$('playBtn').textContent='⏸';$('state').textContent='Now playing'}).catch(()=>toast('Could not start playback — tap again'))}
+  else{audio.pause();$('playBtn').textContent='▶';$('state').textContent='Paused — needle up';arm.style.transform='rotate(-34deg)'}
+};
+$('nextBtn').onclick=()=>step(1);
+$('prevBtn').onclick=()=>step(-1);
+$('shuffleBtn').onclick=e=>{shuffle=!shuffle;e.currentTarget.classList.toggle('on',shuffle);toast(shuffle?'Shuffle on — surprise sides':'Shuffle off')};
+$('favBtn').onclick=()=>{if(cur<0){toast('Pick a record first');return}
+  favs.has(cur)?favs.delete(cur):favs.add(cur);
+  localStorage.setItem('jukebox-favs',JSON.stringify([...favs]));syncFav();render();
+  toast(favs.has(cur)?'♥ Saved to favorites':'Removed from favorites')};
+$('vol').oninput=e=>audio.volume=e.target.value/100;
+audio.volume=.9;
+audio.onended=()=>{$('state').textContent='Side finished — flipping to the next record';step(1)};
+audio.onerror=()=>{if(cur<0)return;errStreak++;if(errStreak>=3){$('state').textContent='Connection trouble — tap a record to retry';toast('Records are not loading — check your connection and tap a record');$('playBtn').textContent='▶'}else{toast('That side would not play — skipping to the next');setTimeout(()=>step(1),900)}};
+audio.onloadedmetadata=()=>{$('tDur').textContent=fmt(audio.duration)};
+audio.ontimeupdate=()=>{if(!seeking&&audio.duration)$('seek').value=audio.currentTime/audio.duration*1000;
+  $('tCur').textContent=fmt(audio.currentTime);
+  if(audio.duration)$('tDur').textContent=fmt(audio.duration)};
+const seek=$('seek');
+seek.addEventListener('input',()=>{seeking=true;if(audio.duration)$('tCur').textContent=fmt(seek.value/1000*audio.duration)});
+seek.addEventListener('change',()=>{if(audio.duration)audio.currentTime=seek.value/1000*audio.duration;seeking=false});
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT')return;
+  if(e.code==='Space'){e.preventDefault();$('playBtn').click()}
+  if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1);
+});
+if('mediaSession' in navigator){try{
+  navigator.mediaSession.setActionHandler('play',()=>$('playBtn').click());
+  navigator.mediaSession.setActionHandler('pause',()=>$('playBtn').click());
+  navigator.mediaSession.setActionHandler('nexttrack',()=>step(1));
+  navigator.mediaSession.setActionHandler('previoustrack',()=>step(-1));
+}catch(e){}}
+
+/* ---- spin + visualizer ---- */
+const viz=$('viz'),vx=viz.getContext('2d');
+let angle=0,vel=0,fakePhase=0;
+function frame(){
+  requestAnimationFrame(frame);
+  const playing=!audio.paused&&!audio.ended;
+  vel+=((playing?2.6:0)-vel)*0.03;               /* spin up / down like a real platter */
+  angle=(angle+vel)%360;
+  vinyl.style.transform=`rotate(${angle}deg)`;
+  /* tonearm creeps across the record as the side plays */
+  if(playing&&audio.duration)arm.style.transform=`rotate(${16*(audio.currentTime/audio.duration)}deg)`;
+  /* radial visualizer */
+  const W=viz.width,H=viz.height,cx=W/2,cy=H/2,R=W*0.40;
+  vx.clearRect(0,0,W,H);
+  let data=null;
+  if(analyser&&playing){data=new Uint8Array(analyser.frequencyBinCount);analyser.getByteFrequencyData(data);
+    if(data.every(v=>v===0))data=null}
+  fakePhase+=0.06;
+  const bars=64,col=cur>=0?COLORS[TRACKS[cur].genre]:'#ff2e88';
+  for(let i=0;i<bars;i++){
+    let v;
+    if(data)v=data[Math.floor(i/bars*data.length*0.72)]/255;
+    else v=playing?0.25+0.55*Math.abs(Math.sin(fakePhase+i*0.55))*Math.abs(Math.sin(fakePhase*0.37+i)):0.06;
+    const a=i/bars*Math.PI*2-Math.PI/2,len=6+v*44;
+    vx.strokeStyle=col;vx.globalAlpha=0.25+v*0.75;vx.lineWidth=5;vx.lineCap='round';
+    vx.beginPath();
+    vx.moveTo(cx+Math.cos(a)*R,cy+Math.sin(a)*R);
+    vx.lineTo(cx+Math.cos(a)*(R+len),cy+Math.sin(a)*(R+len));
+    vx.stroke();
+  }
+  vx.globalAlpha=1;
+}
+render();frame();
+</script>
+</body>
+</html>
